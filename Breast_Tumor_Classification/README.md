@@ -16,8 +16,9 @@ The source was verified against the UCI record. The analysis code fetches the da
 
 - `notebooks/breast_tumor_classification.ipynb` — Colab notebook organized into the eight project stages.
 - `src/breast_tumor_analysis.py` — standalone analysis source for Stages 3–8; it also fetches WDBC when run directly.
-- `outputs/figures/` — destination for figures created by the analysis.
-- `reflection_template.md` — one-page individual reflection template.
+- `final_project_report.md` — written report with methods and computed findings.
+- `outputs/` — computed result tables, cleaned data, one-page reflection PDF, and figures.
+- `individual_reflection.md` — completed individual reflection in editable form.
 - `presentation_outline.md` — group presentation outline.
 - `requirements.txt` — Python package requirements for the eventual project.
 

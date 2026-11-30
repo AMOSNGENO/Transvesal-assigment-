@@ -297,36 +297,40 @@ def run_analysis(data, target_column, output_dir="outputs"):
     print("Limitations: 569 historical observations from one source; one train/test split; correlated measurements; no external validation; not a diagnostic tool.")
     print("Future work: repeated stratified cross-validation, external validation, calibration, and clinical collaboration before any real-world use.")
 
-    _save_reflection_template(output_dir / "individual_reflection_template.pdf")
+    _save_reflection_pdf(output_dir / "individual_reflection.pdf")
     print(f"\nOutputs saved under: {output_dir.resolve()}")
     return {"clean_data": clean, "statistics": statistics, "model_results": model_results, "qc": qc}
 
 
-def _save_reflection_template(path):
-    """Create a printable one-page individual reflection PDF template."""
+def _save_reflection_pdf(path):
+    """Create a printable one-page individual project reflection."""
     from matplotlib.backends.backend_pdf import PdfPages
+    import textwrap
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with PdfPages(path) as pdf:
         fig = plt.figure(figsize=(8.27, 11.69))
         fig.text(0.08, 0.94, "Individual Project Reflection", fontsize=18, weight="bold")
-        fig.text(0.08, 0.90, "Complete individually. Keep the final reflection to one page.", fontsize=10)
-        y_position = 0.84
-        prompts = [
-            ("My role", "What tasks did I personally complete?"),
-            ("Challenges", "What was challenging, and how did I respond?"),
-            ("What I learned", "What did I learn about bioinformatics, data analysis, or machine learning?"),
-            ("Achievement and next step", "What contribution am I proud of, and what would I improve next time?"),
+        y_position = 0.88
+        sections = [
+            ("My role", "I contributed to a group project examining whether measurements of cell nuclei can help distinguish benign from malignant diagnoses in the Wisconsin Breast Cancer Diagnostic dataset. My work included reviewing the dataset and its source, preparing the analysis workflow, and documenting the cleaning, exploratory analysis, statistical comparisons, and machine-learning results."),
+            ("Challenges", "One challenge was making a fair comparison between the models. I used a stratified train/test split and kept scaling inside the Logistic Regression pipeline so it was fitted only on the training data. I also learned to interpret malignant-class precision, recall, and F1 alongside accuracy, since the dataset contains more benign than malignant samples.\n\nAnother challenge was interpreting many feature comparisons. I used Mann–Whitney U tests and Benjamini–Hochberg correction across the 30 measurements, and reported effect direction and medians with adjusted p-values. This helped keep conclusions focused on associations in this dataset rather than causal or clinical claims."),
+            ("What I learned", "I learned how to document data provenance, check data quality, explore measurements with visualizations, compare groups statistically, and evaluate classifiers against a simple baseline. I also learned that a strong result on one held-out split does not show that a model is ready for clinical use."),
+            ("Achievement and next step", "I am proud that the project now has a reproducible analysis workflow with saved tables and figures. On the fixed stratified split, Random Forest achieved malignant-class F1 = 0.963, compared with 0.951 for Logistic Regression and 0.000 for the majority-class baseline. My next step would be to evaluate the models using repeated stratified cross-validation and an independent dataset."),
         ]
-        for heading, prompt in prompts:
+        for heading, body in sections:
             fig.text(0.08, y_position, heading, fontsize=12, weight="bold")
-            fig.text(0.08, y_position - 0.03, prompt, fontsize=9)
-            for line in range(4):
-                line_y = y_position - 0.08 - line * 0.035
-                fig.add_artist(plt.Line2D([0.08, 0.92], [line_y, line_y], transform=fig.transFigure,
-                                         color="#9aa0a6", linewidth=0.6))
-            y_position -= 0.20
+            y_position -= 0.03
+            paragraphs = body.split("\n\n")
+            for paragraph in paragraphs:
+                wrapped = textwrap.fill(paragraph, width=105)
+                fig.text(0.08, y_position, wrapped, fontsize=9, va="top", linespacing=1.3)
+                lines = wrapped.count("\n") + 1
+                y_position -= lines * 0.019
+                if paragraph != paragraphs[-1]:
+                    y_position -= 0.012
+            y_position -= 0.035
         pdf.savefig(fig, bbox_inches="tight")
         plt.close(fig)
 

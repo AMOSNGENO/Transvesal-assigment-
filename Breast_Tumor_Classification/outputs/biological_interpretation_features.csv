@@ -1,0 +1,11 @@
+feature,benign_median,malignant_median,median_difference_M_minus_B,p_value_BH,dataset_defined_meaning,larger_median_in_sample
+perimeter3,86.92,138.0,51.08,7.749011154896957e-79,nuclear boundary length; largest / worst value across sampled nuclei,Malignant
+radius3,13.35,20.59,7.24,1.7034451357340869e-77,nuclear radius (mean distance from center to boundary); largest / worst value across sampled nuclei,Malignant
+area3,547.4,1303.0,755.6,1.803309010555178e-77,nuclear area; largest / worst value across sampled nuclei,Malignant
+concave_points3,0.07431,0.182,0.10769,1.3979979265770236e-76,number of inward contour portions; largest / worst value across sampled nuclei,Malignant
+concave_points1,0.02344,0.08628,0.06284,6.037942222404002e-76,number of inward contour portions; mean across sampled nuclei,Malignant
+perimeter1,78.18,114.2,36.019999999999996,1.7769351129819375e-70,nuclear boundary length; mean across sampled nuclei,Malignant
+area1,458.4,932.0,473.6,6.59905869796665e-68,nuclear area; mean across sampled nuclei,Malignant
+concavity1,0.03709,0.15134999999999998,0.11425999999999999,8.117057964831922e-68,severity of inward contour portions; mean across sampled nuclei,Malignant
+radius1,12.2,17.325000000000003,5.1250000000000036,8.976475909321883e-68,nuclear radius (mean distance from center to boundary); mean across sampled nuclei,Malignant
+area2,19.63,58.455,38.825,1.7303470123240886e-64,nuclear area; standard error across sampled nuclei,Malignant
